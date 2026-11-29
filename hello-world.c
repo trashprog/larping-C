@@ -415,10 +415,37 @@ int main()
 // printf("long: %d to %d\n", LONG_MIN, LONG_MAX);
 // printf("long: 0 to %d\n", ULONG_MAX);
 
+//exercise 2.2 - accomplish without using && or ||
+
+// for (int i=0; i < lim-1 && (c=getchar()) != '\n' && c != EOF; ++i) {
+//   s[i] = c; 
+//  
+char s[MAXLINE];
+int lim = MAXLINE, c, i = 0;
+}
+
+while (i < lim-1){
+  c=getchar();
+  if (c == EOF){
+    break;
+  }
+
+  else if (c == '\n'){
+    break;
+  }
+
+  else{
+    s[i] = c;
+    i++;
+  }
+  
+}
+       
 
 
 
-//exercise 2.2
+
+
 //exercise 2.3
 
    }
