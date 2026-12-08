@@ -60,19 +60,19 @@ void copy(void){
   while ((longest[i] = line[i]) != '\0'){++i;}
 }
 
-int getline(void){
-  int c, i;
-  extern char line[];
-  for (i=0; i < MAXLINE-1 && (c=getchar())!=EOF && c!='\n'; ++i){
-    line[i] = c;
-  }
-  if (c == '\n') {
-      line[i] = c;
-      ++i;
-    }
-    line[i] = '\0';
-    return i;
-}
+// int getline(void){
+//   int c, i;
+//   extern char line[];
+//   for (i=0; i < MAXLINE-1 && (c=getchar())!=EOF && c!='\n'; ++i){
+//     line[i] = c;
+//   }
+//   if (c == '\n') {
+//       line[i] = c;
+//       ++i;
+//     }
+//     line[i] = '\0';
+//     return i;
+// }
 
 void detab(void){
   int spaces_to_add, col = 0;
@@ -186,6 +186,102 @@ for (int j = start; j < len; j++){
     putchar(line[j]);
   }
 
+}
+
+/* atoi: convert s to integer */
+int my_atoi(char s[]){
+
+int digit=0, result=0;
+
+int i = ((s[0] == '0' && s[1] == 'x') || (s[0] == '0' && s[1] == 'X')) ? 2 : 0;
+
+for (; s[i]; i++){
+  if (s[i] >= '0' && s[i] <= '9'){
+    digit = s[i] - '0';
+  }else if (s[i] >= 'a' && s[i] <= 'f'){
+    digit = s[i] - 'a' + 10;
+  }else{
+    digit = s[i] - 'A' + 10;
+  }
+
+  result = result * 16 + digit;
+}
+
+return result;
+}
+
+void squeeze(char s[], int c)
+{
+int i, j;
+for (i = j = 0; s[i] != '\0'; i++){
+  if (s[i] != c){
+    s[j++] = s[i];
+  }
+}
+s[j] = '\0';
+}
+
+void alt_squeeze(char s1[], char s2[])
+{
+int i, j, k, l;
+
+for (i = 0; s2[i] != '\0'; i++){
+  for (j = k = 0; s1[j] != '\0'; j++){
+    if (s1[j] != s2[i]){
+      s1[k++] = s1[j];
+    }
+  }
+}
+s1[k] = '\0';
+
+printf("result: ");
+for (l = 0; l < k; l++){
+  putchar(s1[l]);
+}
+putchar('\n');
+}
+
+int any(char s1[], char s2[]){
+  int i, j;
+
+  for (i = 0; s1[i] != '\0'; i++){
+    for (j = 0; s2[j] != '\0'; j++){
+      if (s1[i] == s2[j]){
+        return i;
+      }
+    }
+  }
+  return -1;
+}
+
+void printbits(unsigned int n)
+{
+    unsigned int i;
+    for (i = 1u << 7; i > 0; i >>= 1) {
+        printf("%d", (n & i) != 0);
+    }
+    printf("\n");
+}
+
+unsigned getbits(unsigned x, int p, int n)
+{
+return (x >> (p+1-n)) & ~(~0 << n);
+}
+
+unsigned setbits(unsigned x, int p, int n, unsigned y){
+
+  int x_cleared = x & ~(~(~0 << n) << (p+1-n));
+  int y_mask = (y&~(~0 << n)) << (p+1-n);
+
+  return x_cleared | y_mask;
+}
+
+unsigned invert(unsigned x, int p, int n){
+  return x ^ (~(~0 << n) << (p+1-n));
+}
+
+unsigned rightrot(unsigned x, int n){
+  return (182 >> 2) | 182 << (8-n);
 }
 
 int main() 
@@ -415,37 +511,107 @@ int main()
 // printf("long: %d to %d\n", LONG_MIN, LONG_MAX);
 // printf("long: 0 to %d\n", ULONG_MAX);
 
-//exercise 2.2 - accomplish without using && or ||
 
+//exercise 2.2 - accomplish without using && or ||
 // for (int i=0; i < lim-1 && (c=getchar()) != '\n' && c != EOF; ++i) {
 //   s[i] = c; 
 //  
-char s[MAXLINE];
-int lim = MAXLINE, c, i = 0;
-}
-
-while (i < lim-1){
-  c=getchar();
-  if (c == EOF){
-    break;
-  }
-
-  else if (c == '\n'){
-    break;
-  }
-
-  else{
-    s[i] = c;
-    i++;
-  }
-  
-}
-       
-
-
-
-
+// char s[MAXLINE];
+// int lim = MAXLINE, c, i = 0;
+// while (i < lim-1){
+//   c=getchar();
+//   if (c == EOF){
+//     break;
+//   }
+//   else if (c == '\n'){
+//     break;
+//   }
+//   else{
+//     s[i] = c;
+//     i++;
+//   }
+// }
 
 //exercise 2.3
+// char s[MAXLINE];
+// int lim = MAXLINE, c=0, i = 0, result = 0;
+// while (c != EOF){
+//   while ((c=getchar()) != '\n') {
+//     s[i] = c;
+//     i++;
+//   }
+//   s[i] = '\0';
+//   printf("%d\n", my_atoi(s));
+//   i = 0;
+// }
 
-   }
+// exercise 2.4
+// char s1[MAXLINE], s2[MAXLINE];
+// int lim = MAXLINE, c=0, i = 0, result = 0;
+// while (c != EOF){
+//   // first string
+//   printf("Please enter the first string: ");
+//   while ((c=getchar()) != '\n') {
+//     s1[i] = c;
+//     i++;
+//   }
+//   i = 0; //reset
+//   // second string
+//   printf("Please enter the second string: ");
+//   while ((c=getchar()) != '\n') {
+//     s2[i] = c;
+//     i++;
+//   }
+//   i = 0;
+//   alt_squeeze(s1,s2);
+// }
+
+// exercise 2.5
+// char s1[MAXLINE], s2[MAXLINE];
+// int lim = MAXLINE, c=0, i = 0, result = 0;
+// while (c != EOF){
+//   // first string
+//   printf("Please enter the first string: ");
+//   while ((c=getchar()) != '\n') {
+//     s1[i] = c;
+//     i++;
+//   }
+//   s1[i] = '\0';
+//   i = 0; //reset
+//   // second string
+//   printf("Please enter the second string: ");
+//   while ((c=getchar()) != '\n') {
+//     s2[i] = c;
+//     i++;
+//   }
+//   s2[i] = '\0';
+//   i = 0;
+//   printf("%d\n", any(s1, s2));
+// }
+
+// 128 64 32 16 8 4 2 1
+// 0 0 0 0 1 1 1 1
+
+
+// exercise 2.6
+// printbits(182);
+// printbits(13);
+// printbits(setbits(182, 4, 3, 13));
+
+// exercise 2.7
+// printbits(182);
+// printbits(invert(182, 4, 3));
+
+// exercise 2.8
+// printbits(182);
+// printbits(rightrot(182, 2));
+
+// exercise 2.9
+
+
+       
+}
+
+
+
+
