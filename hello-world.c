@@ -194,7 +194,6 @@ int my_atoi(char s[]){
 int digit=0, result=0;
 
 int i = ((s[0] == '0' && s[1] == 'x') || (s[0] == '0' && s[1] == 'X')) ? 2 : 0;
-
 for (; s[i]; i++){
   if (s[i] >= '0' && s[i] <= '9'){
     digit = s[i] - '0';
@@ -206,7 +205,6 @@ for (; s[i]; i++){
 
   result = result * 16 + digit;
 }
-
 return result;
 }
 
@@ -224,7 +222,6 @@ s[j] = '\0';
 void alt_squeeze(char s1[], char s2[])
 {
 int i, j, k, l;
-
 for (i = 0; s2[i] != '\0'; i++){
   for (j = k = 0; s1[j] != '\0'; j++){
     if (s1[j] != s2[i]){
@@ -233,7 +230,6 @@ for (i = 0; s2[i] != '\0'; i++){
   }
 }
 s1[k] = '\0';
-
 printf("result: ");
 for (l = 0; l < k; l++){
   putchar(s1[l]);
@@ -269,10 +265,8 @@ return (x >> (p+1-n)) & ~(~0 << n);
 }
 
 unsigned setbits(unsigned x, int p, int n, unsigned y){
-
   int x_cleared = x & ~(~(~0 << n) << (p+1-n));
   int y_mask = (y&~(~0 << n)) << (p+1-n);
-
   return x_cleared | y_mask;
 }
 
@@ -283,6 +277,74 @@ unsigned invert(unsigned x, int p, int n){
 unsigned rightrot(unsigned x, int n){
   return (182 >> 2) | 182 << (8-n);
 }
+
+int bitcount(unsigned x){
+  int b;
+  for (b=0; x!= 0; x >>=1){
+    if (x & (01)){ // checks if the last bit is 1 so its checking against 00000001
+      b++;
+    }
+  }
+  return b;
+}
+
+int bitcount_faster(unsigned x){
+  int b;
+
+  for (b=0; x!= 0; x &= (x-1)){ // deletes right most one bit, skips if bit is 0, only counts the deleted ones
+    b++;
+  }
+  return b;
+  
+}
+
+int lower(int c){
+  return (c >= 'A' && c <= 'Z') ? c + 'a' - 'A' : c;
+}
+
+
+int binsearch(int x, int v[], int n){
+  int low, high, mid;
+
+  low = 0;
+  high = n-1;
+  while (low <= high){ 
+    mid = (low+high)/2; //get middle idx
+    if (x < v[mid]){ //if the target is less than mid, set the upper bound to the mid
+      high = mid - 1
+    }else if (x > v[mid]){ //if its more than mid, set the low forward to the mid
+      low = mid+1;
+    }
+    else{
+      return mid;
+    }
+  }
+  return -1;
+}
+
+int binsearch_optimised(int x, int v[], int n){
+  int low, high, mid;
+
+  low = 0;
+  high = n-1;
+
+  while (low <= high){ 
+    mid = (low+high)/2; //get middle idx
+    if (x < v[mid]){
+      high = mid - 1;
+    }else{
+      low = mid+1;
+    }
+  }
+  if (x == v[high]){
+    return high;
+  }
+  return -1;
+}
+
+
+
+
 
 int main() 
    { 
@@ -607,9 +669,37 @@ int main()
 // printbits(rightrot(182, 2));
 
 // exercise 2.9
+// printbits(176);
+// printf("%d\n", bitcount(176));
+// printf("%d\n", bitcount_faster(176));
+
+// exercise 2.10
+// char s[MAXLINE];
+// int lim = MAXLINE, c=0, i = 0, result = 0;
+// while (c !=EOF){
+//   while ((c=getchar()) != '\n'){
+//     s[i++] = c;
+//   }
+//   s[i] = '\0';
+//   // convert to lower
+//   for (int j = 0; j < i; j++){
+//     putchar(lower(s[j]));
+//   }
+//   putchar('\n');
+//   i = 0;
+// }
+      
+
+// exercise 3.1
+// function completed
+
+// exercise 3.2
 
 
-       
+
+
+
+return 0;
 }
 
 
