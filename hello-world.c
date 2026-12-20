@@ -311,7 +311,7 @@ int binsearch(int x, int v[], int n){
   while (low <= high){ 
     mid = (low+high)/2; //get middle idx
     if (x < v[mid]){ //if the target is less than mid, set the upper bound to the mid
-      high = mid - 1
+      high = mid - 1;
     }else if (x > v[mid]){ //if its more than mid, set the low forward to the mid
       low = mid+1;
     }
