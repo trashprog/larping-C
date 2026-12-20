@@ -342,8 +342,66 @@ int binsearch_optimised(int x, int v[], int n){
   return -1;
 }
 
+void escape(char s[], char t[]){
+  int i, j = 0;
+
+  for (i = 0; t[i] != '\0'; i++){
+    switch(t[i]){
+      case '\n':
+        s[j++] = '\\';
+        s[j++] = 'n';
+        break;
+
+      case '\t':
+        s[j++] = '\\';
+        s[j++] = 't';
+        break;
+      default:
+        s[j++] = t[i];
+        break;
+    }
+  }
+  s[j++] = '\0';
+
+  for (int k = 0; k < j; k++){
+    putchar(s[k]);
+
+  }
+}
 
 
+void epacse(char t[], char s[]){
+  int i, j = 0;
+
+  for (i = 0; s[i] != '\0'; i++){
+    switch(s[i]){
+      case '\\':
+        switch (s[i+1]){
+          case 'n':
+            t[j++] = '\n';
+            i++;
+            break;
+          case 't':
+            t[j++] = '\t';
+            i++;
+            break;
+        }
+        break;
+      default:
+        t[j++] = s[i];
+        break;
+    }
+  }
+  t[j++] = '\0';
+
+  for (int k = 0; k < j; k++){
+    putchar(t[k]);
+
+  }
+
+
+
+}
 
 
 int main() 
@@ -694,8 +752,23 @@ int main()
 // function completed
 
 // exercise 3.2
+// char s[MAXLINE], t[MAXLINE];
+// int lim = MAXLINE, c=0, i = 0;
+// while ((c=getchar()) != EOF){
+//   t[i++] = c;
+// }
+// t[i] = '\0';
+// escape(s, t);
 
-
+// now the reverse
+char s[MAXLINE], t[MAXLINE];
+int lim = MAXLINE, c=0, i = 0;
+while ((c=getchar()) != EOF){
+  t[i++] = c;
+  
+}
+t[i] = '\0';
+epacse(s, t);
 
 
 
