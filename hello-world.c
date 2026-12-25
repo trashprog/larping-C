@@ -403,6 +403,40 @@ void epacse(char t[], char s[]){
 
 }
 
+void expand(char s1[], char s2[]){
+  int start, end, i, j, k=0;
+  for (i = 0; s1[i] != '\0'; i++){
+    // base case
+    if (s1[i] == '-' && i > 0 && s1[i+1] != '\0'){
+        // get the chars of that start and end
+        
+        if (s2[k-1] == s1[i-1]){
+          start =(int)s1[i-1]+1;
+        }else{
+          start =(int)s1[i-1];
+        }
+        end = (int)s1[i+1];
+
+        for (j = start; j <= end; j++){
+          s2[k++] = (char)j;
+        }
+      }
+    // if the start or end ends with - with no continuation append the -
+    else if (s1[i] == '-' && (i == 0 || s1[i+1] == '\0')){
+        s2[k++] = s1[i];
+      }
+
+    }
+  for (int l = 0; l < k;l++){
+    putchar(s2[l]);
+  }
+
+}
+
+
+
+  
+
 
 int main() 
    { 
@@ -759,16 +793,24 @@ int main()
 // }
 // t[i] = '\0';
 // escape(s, t);
-
 // now the reverse
-char s[MAXLINE], t[MAXLINE];
-int lim = MAXLINE, c=0, i = 0;
-while ((c=getchar()) != EOF){
-  t[i++] = c;
-  
-}
-t[i] = '\0';
-epacse(s, t);
+// char s[MAXLINE], t[MAXLINE];
+// int lim = MAXLINE, c=0, i = 0;
+// while ((c=getchar()) != EOF){
+//   t[i++] = c;
+// }
+// t[i] = '\0';
+// epacse(s, t);
+
+
+// exercise 3.3
+// char s[MAXLINE], t[MAXLINE];
+// int lim = MAXLINE, c=0, i = 0;
+// while ((c=getchar()) != '\n'){
+//   t[i++] = c;
+// }
+// t[i] = '\0';
+// expand(t, s);
 
 
 
