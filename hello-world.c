@@ -46,11 +46,11 @@ char longest[MAXLINE]; /* longest line saved */
 //   while ((to[i] = from[i]) != '\0'){++i;}
 // }
 
-// void reverse(int s, char line[]){
-//   for (int i = s; i >= 0; i--){
-//     putchar(line[i]);
-//   }
-// }
+void reverse(int s, char line[]){
+  for (int l = s; l >= 0; l--){
+    putchar(line[l]);
+  }
+}
 
 // the extern var versions that dont require params
 void copy(void){
@@ -433,9 +433,87 @@ void expand(char s1[], char s2[]){
 
 }
 
-
-
+/* itoa: convert n to characters in s */
+ void itoa_exercise(int n, char s[])
+  {
+  int i = 0, sign;
+  sign = n;
+  do {
+  s[i++] = ((n % 10 > 0) ? n % 10 : -(n%10)) + '0';
+  } while ((n /= 10) != 0);
   
+  if (sign < 0){
+    s[i++] = '-';
+  }
+
+  s[i] = '\0';
+  reverse(i, s);
+
+ } 
+
+void itob(int n, char s[], int b ){
+  int i = 0, sign = 0, power = 8;
+  char hex[] = "0123456789ABCDEF";
+  sign = n;
+  switch (b){
+    case (2):
+        while (power != 0){
+          s[i++] = ((n & (1 << power--)) > 0) ?  '1' : '0';
+        }
+        if (sign < 0){
+          s[i++] = '-';
+        }
+        s[i] = '\0';
+        for (int l = 0; l < i;l++){
+          putchar(s[l]);
+        }
+        break;
+    case (8):
+      while (n != 0){
+        s[i++] = n%8 + '0';
+        n /= 8;
+
+      }
+      if (sign < 0){
+          s[i++] = '-';
+        }
+      s[i] = '\0';
+      reverse(i, s);
+      
+      break;
+    case (10):
+      while (n != 0){
+        s[i++] = ((n % 10 > 0) ? n % 10 : -(n%10)) + '0';
+         n /= 10;
+      }
+      if (sign < 0){
+        s[i++] = '-';
+      }
+      s[i] = '\0';
+      for (int l = 0; l < i;l++){
+          putchar(s[l]);
+        }
+      
+      break;
+      
+    case (16):
+
+     while (n != 0){
+        s[i++] = (char)hex[n%16];
+        n /= 16;
+
+      }
+      if (sign < 0){
+          s[i++] = '-';
+        }
+      s[i] = '\0';
+      reverse(i, s);
+      
+      break;
+      
+  }
+
+}
 
 
 int main() 
@@ -812,6 +890,13 @@ int main()
 // t[i] = '\0';
 // expand(t, s);
 
+//exercise 3.4
+// char s[MAXLINE];
+// itoa_exercise(-2147483648, s);
+
+// exercise 3.5
+char s[MAXLINE];
+itob(182, s, 16);
 
 
 return 0;
