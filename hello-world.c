@@ -47,8 +47,13 @@ char longest[MAXLINE]; /* longest line saved */
 // }
 
 void reverse(int s, char line[]){
-  for (int l = s; l >= 0; l--){
-    putchar(line[l]);
+  char temp;
+  int left = 0, right = s;
+  while (left < right){
+    right--;
+    temp = line[left];
+    line[left++] = line[right];
+    line[right] = temp;
   }
 }
 
@@ -447,7 +452,10 @@ void expand(char s1[], char s2[]){
   }
 
   s[i] = '\0';
-  reverse(i, s);
+  // reverse(i, s);
+  for (int l = 0; l < i;l++){
+    putchar(s[l]);
+  }
 
  } 
 
@@ -514,6 +522,40 @@ void itob(int n, char s[], int b ){
   }
 
 }
+
+ void itoa_ex3_6(int n, char s[], int w)
+  {
+  int i = 0, sign, pad;
+  char t[w];
+  sign = n;
+  do {
+  s[i++] = ((n % 10 > 0) ? n % 10 : -(n%10)) + '0';
+  } while ((n /= 10) != 0);
+  
+  if (sign < 0){
+    s[i++] = '-';
+  }
+
+  s[i] = '\0';
+  pad = w-i; //its 2
+
+  reverse(i, s);
+
+  for (int k = 0; k < pad; k++){
+    t[k] = ' ';
+  }
+
+  for (int l = pad; l <= w; l++){
+    t[l] = s[l-pad];
+  }
+
+
+  for (int m = 0; m < w;m++){
+    putchar(t[m]);
+  }
+
+ } 
+
 
 
 int main() 
@@ -895,9 +937,12 @@ int main()
 // itoa_exercise(-2147483648, s);
 
 // exercise 3.5
-char s[MAXLINE];
-itob(182, s, 16);
+// char s[MAXLINE];
+// itob(182, s, 16);
 
+// exercise 3.6
+// char s[MAXLINE];
+// itoa_ex3_6(99999, s, 5);
 
 return 0;
 }
