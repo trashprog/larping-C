@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <limits.h> 
 #include <float.h>
+#include <ctype.h>
 
 #define UPPER 300
 #define LOWER 0
@@ -556,7 +557,80 @@ void itob(int n, char s[], int b ){
 
  } 
 
+int strindex(char s[], char t){
 
+  int i, len;
+
+  // count the len of str
+  for (len = 0; s[len] != '\0'; len++);
+
+
+  // count from the back
+  for (i = len-1; i>=0; i--){
+    if (s[i] == t){
+      return i;
+    }
+  }
+
+  return -1;
+
+}
+
+double pow_ex4_2(int sign, int exp){
+  double res = 1.0;
+
+  if (sign == -1){
+    for (int i = 0; i < exp; i++){
+    res /= 10.0;
+    }
+  }else{
+    for (int i = 0; i < exp; i++){
+    res *= 10.0;
+    }
+  
+  }
+
+  return res;
+}
+
+/* atof: convert string s to double */
+ double atof_ex4_2(char s[]){
+  double val, power, exp_val, exp_power;
+  int i, sign, exp_sign;
+  for (i = 0; isspace(s[i]); i++); /* skip white space */
+  
+  sign = (s[i] == '-') ? -1 : 1;
+  if (s[i] == '+' || s[i] == '-'){
+    i++;
+  }
+  
+  for (val = 0.0; isdigit(s[i]); i++){
+    val = 10.0 * val + (s[i] - '0');
+  }
+  
+  if (s[i] == '.'){
+    i++;
+  }
+  
+  for (power = 1.0; isdigit(s[i]); i++) {
+    val = 10.0 * val + (s[i] - '0');
+    power *= 10;
+  }
+
+  if (s[i] == 'e'){
+    i++;
+  }
+
+  exp_sign = (s[i] == '-') ? -1 : 1;
+  if (s[i] == '+' || s[i] == '-'){
+    i++;
+  }
+
+  for (exp_val = 0.0; isdigit(s[i]); i++){
+    exp_val = 10.0 * exp_val + (s[i] - '0');
+  }
+  return (sign * val / power) * pow_ex4_2(exp_sign, exp_val);
+ } 
 
 int main() 
    { 
@@ -943,6 +1017,28 @@ int main()
 // exercise 3.6
 // char s[MAXLINE];
 // itoa_ex3_6(99999, s, 5);
+
+
+// exercise 4.1
+// char s[MAXLINE], t[MAXLINE];
+// int lim = MAXLINE, c=0, i = 0;
+// while ((c=getchar()) != '\n'){
+//   t[i++] = c;
+// }
+// t[i] = '\0';
+// printf("%d", strindex(t, 'a'));
+
+
+// exercise 4.2
+// printf("%.10g", atof_ex4_2("123.45e-6"));
+
+
+
+
+
+
+
+
 
 return 0;
 }
